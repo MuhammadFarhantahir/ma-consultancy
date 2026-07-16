@@ -90,12 +90,7 @@ export default function Quiz() {
     const offset = ringOn ? CIRC * (1 - pct / 100) : CIRC;
     return (
       <div className="quiz-in mx-auto max-w-xl">
-        <div className="glass relative overflow-hidden rounded-[2rem] p-8 text-center sm:p-10">
-          <div
-            className="absolute -top-24 left-1/2 h-48 w-96 -translate-x-1/2 rounded-full bg-violet-600/25 blur-3xl"
-            aria-hidden
-          />
-
+        <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-10">
           {/* Score ring */}
           <div className="relative mx-auto size-36">
             <svg viewBox="0 0 128 128" className="size-full -rotate-90">
@@ -104,7 +99,7 @@ export default function Quiz() {
                 cy="64"
                 r={RADIUS}
                 fill="none"
-                stroke="rgba(255,255,255,0.08)"
+                stroke="rgba(15,35,71,0.08)"
                 strokeWidth="10"
               />
               <circle
@@ -123,16 +118,9 @@ export default function Quiz() {
                 }}
               />
               <defs>
-                <linearGradient
-                  id="scoreGradient"
-                  x1="0"
-                  y1="0"
-                  x2="1"
-                  y2="1"
-                >
-                  <stop offset="0%" stopColor="#3b82f6" />
-                  <stop offset="50%" stopColor="#8b5cf6" />
-                  <stop offset="100%" stopColor="#d946ef" />
+                <linearGradient id="scoreGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#16305e" />
+                  <stop offset="100%" stopColor="#c8102e" />
                 </linearGradient>
               </defs>
             </svg>
@@ -141,15 +129,15 @@ export default function Quiz() {
                 target={pct}
                 suffix="%"
                 duration={1300}
-                className="font-display text-4xl font-bold text-white"
+                className="font-display text-4xl font-bold text-navy-900"
               />
             </div>
           </div>
 
-          <h2 className="mt-6 text-2xl font-bold text-white sm:text-3xl">
+          <h2 className="mt-6 text-2xl font-bold text-navy-900 sm:text-3xl">
             {band.title}
           </h2>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-zinc-400">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-600">
             {band.blurb}
           </p>
 
@@ -158,10 +146,14 @@ export default function Quiz() {
             {QUESTIONS.map((q, i) => (
               <span
                 key={q.id}
-                className="glass rounded-full px-3 py-1.5 text-xs text-zinc-300"
+                className="rounded-full bg-ivory px-3 py-1.5 text-xs text-slate-600"
               >
-                <span className="text-zinc-500">{SUMMARY_LABELS[q.id]}:</span>{" "}
-                {answers[i]}
+                <span className="text-slate-400">
+                  {SUMMARY_LABELS[q.id]}:
+                </span>{" "}
+                <span className="font-semibold text-navy-900">
+                  {answers[i]}
+                </span>
               </span>
             ))}
           </div>
@@ -172,7 +164,7 @@ export default function Quiz() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name (optional)"
-            className="glass mt-8 w-full rounded-full px-6 py-3.5 text-sm text-white placeholder:text-zinc-500 focus:border-violet-400/60 focus:outline-none"
+            className="mt-8 w-full rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm text-navy-900 placeholder:text-slate-400 focus:border-navy-700 focus:outline-none"
           />
 
           {/* Handoff */}
@@ -181,7 +173,7 @@ export default function Quiz() {
               href={wa(message())}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2.5 rounded-full bg-emerald-500 px-7 py-4 text-sm font-semibold text-ink-950 shadow-[0_10px_40px_-10px_rgba(16,185,129,0.6)] transition-all duration-300 hover:scale-[1.02] hover:bg-emerald-400"
+              className="flex w-full items-center justify-center gap-2.5 rounded-full bg-emerald-500 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_-10px_rgba(16,185,129,0.6)] transition-all duration-300 hover:scale-[1.02] hover:bg-emerald-600"
             >
               <MessageCircle className="size-5" aria-hidden />
               Send my results on WhatsApp — get expert advice
@@ -190,7 +182,7 @@ export default function Quiz() {
               href={`mailto:${SITE.email}?subject=${encodeURIComponent(
                 "Free Visa Assessment Results"
               )}&body=${encodeURIComponent(message().replace(/\*/g, ""))}`}
-              className="glass flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10"
+              className="flex w-full items-center justify-center gap-2.5 rounded-full border border-navy-900/25 px-7 py-4 text-sm font-semibold text-navy-900 transition-all duration-300 hover:bg-ivory"
             >
               <Mail className="size-4.5" aria-hidden />
               Email my results instead
@@ -198,7 +190,7 @@ export default function Quiz() {
             <button
               type="button"
               onClick={reset}
-              className="mx-auto flex items-center gap-2 pt-1 text-xs font-medium text-zinc-500 transition-colors hover:text-white"
+              className="mx-auto flex items-center gap-2 pt-1 text-xs font-medium text-slate-400 transition-colors hover:text-navy-900"
             >
               <RotateCcw className="size-3.5" aria-hidden />
               Retake assessment
@@ -206,7 +198,7 @@ export default function Quiz() {
           </div>
         </div>
 
-        <p className="mt-6 text-center text-xs leading-relaxed text-zinc-500">
+        <p className="mt-6 text-center text-xs leading-relaxed text-slate-500">
           This is an indicative profile score, not a visa decision. A consultant
           reviews your full situation before recommending any application.
         </p>
@@ -220,18 +212,18 @@ export default function Quiz() {
     <div className="mx-auto max-w-xl">
       {/* Progress */}
       <div className="mb-10">
-        <div className="flex items-center justify-between text-xs font-medium text-zinc-500">
+        <div className="flex items-center justify-between text-xs font-medium text-slate-500">
           <span>
             Question {step + 1} of {QUESTIONS.length}
           </span>
           <span className="flex items-center gap-1.5">
-            <Sparkles className="size-3.5 text-violet-400" aria-hidden />
+            <Sparkles className="size-3.5 text-red-600" aria-hidden />
             ~60 seconds
           </span>
         </div>
-        <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/5">
+        <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-200">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-blue-500 via-violet-500 to-fuchsia-500 transition-all duration-500 ease-out"
+            className="h-full rounded-full bg-gradient-to-r from-navy-900 to-red-600 transition-all duration-500 ease-out"
             style={{ width: `${(step / QUESTIONS.length) * 100}%` }}
           />
         </div>
@@ -239,11 +231,13 @@ export default function Quiz() {
 
       {/* Step (keyed so entrance animation replays) */}
       <div key={step} className="quiz-in">
-        <h2 className="text-center text-2xl font-bold text-white sm:text-3xl">
+        <h2 className="text-center text-2xl font-bold text-navy-900 sm:text-3xl">
           {q.title}
         </h2>
         {q.subtitle && (
-          <p className="mt-2 text-center text-sm text-zinc-400">{q.subtitle}</p>
+          <p className="mt-2 text-center text-sm text-slate-500">
+            {q.subtitle}
+          </p>
         )}
 
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -252,17 +246,15 @@ export default function Quiz() {
               key={opt.label}
               type="button"
               onClick={() => pick(i)}
-              className={`glass flex items-center gap-3.5 rounded-2xl px-5 py-4 text-left text-[0.95rem] font-medium transition-all duration-200 ${
+              className={`flex items-center gap-3.5 rounded-xl border px-5 py-4 text-left text-[0.95rem] font-medium transition-all duration-200 ${
                 flash === i
-                  ? "scale-[1.02] border-violet-400/80 bg-violet-500/25 text-white"
-                  : "text-zinc-200 hover:border-violet-400/40 hover:bg-white/[0.07] hover:text-white"
+                  ? "scale-[1.02] border-navy-900 bg-navy-900/5 text-navy-900"
+                  : "border-slate-200 bg-white text-slate-600 shadow-sm hover:border-navy-900/40 hover:bg-ivory hover:text-navy-900"
               }`}
             >
               <span
-                className={`grid size-9 shrink-0 place-items-center rounded-xl text-base ${
-                  flash === i
-                    ? "bg-violet-500/40"
-                    : "bg-white/5"
+                className={`grid size-9 shrink-0 place-items-center rounded-lg text-base ${
+                  flash === i ? "bg-navy-900/10" : "bg-ivory"
                 }`}
                 aria-hidden
               >
@@ -278,7 +270,7 @@ export default function Quiz() {
             <button
               type="button"
               onClick={() => setStep((s) => s - 1)}
-              className="flex items-center gap-2 text-sm font-medium text-zinc-500 transition-colors hover:text-white"
+              className="flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-navy-900"
             >
               <ArrowLeft className="size-4" aria-hidden />
               Back
@@ -286,13 +278,13 @@ export default function Quiz() {
           ) : (
             <Link
               href="/"
-              className="flex items-center gap-2 text-sm font-medium text-zinc-500 transition-colors hover:text-white"
+              className="flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-navy-900"
             >
               <ArrowLeft className="size-4" aria-hidden />
               Home
             </Link>
           )}
-          <span className="text-xs text-zinc-600">
+          <span className="text-xs text-slate-400">
             Free · No login · Instant result
           </span>
         </div>

@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Great_Vibes, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
-import { SITE } from "@/lib/site";
+import { IS_PREVIEW, SITE } from "@/lib/site";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
 });
 
@@ -16,11 +17,17 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const greatVibes = Great_Vibes({
+  weight: "400",
+  variable: "--font-great-vibes",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default:
-      "MA Consultancy — Visa Consultants in Pakistan for USA, Canada, Australia, Europe & New Zealand",
+      "MA Consultant — Visa & Immigration Services in Pakistan | USA, Canada, Australia, Europe & New Zealand",
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
@@ -33,6 +40,7 @@ export const metadata: Metadata = {
     "USA visit visa Pakistan",
     "New Zealand visa Pakistan",
   ],
+  robots: IS_PREVIEW ? { index: false, follow: false } : undefined,
   openGraph: {
     type: "website",
     siteName: SITE.name,
@@ -44,13 +52,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05050f",
+  themeColor: "#16305e",
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: SITE.name,
+  alternateName: "MA Consultancy",
   url: SITE.url,
   description: SITE.description,
   email: SITE.email,
@@ -77,8 +86,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${playfair.variable} ${inter.variable} ${greatVibes.variable}`}
+    >
       <body className="antialiased">
+        <TopBar />
         <Navbar />
         {children}
         <Footer />

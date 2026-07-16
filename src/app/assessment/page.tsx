@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import GradientBlobs from "@/components/GradientBlobs";
 import Quiz from "@/components/Quiz";
 
 export const metadata: Metadata = {
@@ -10,18 +9,20 @@ export const metadata: Metadata = {
 
 export default function AssessmentPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden">
-      <GradientBlobs />
-      <div className="bg-grid absolute inset-0" aria-hidden />
-      <div className="relative mx-auto max-w-6xl px-4 pb-24 pt-32 sm:px-6 sm:pt-36">
+    <main className="min-h-screen bg-ivory">
+      <div className="mx-auto max-w-6xl px-4 pb-24 pt-14 sm:px-6 sm:pt-16">
         <div className="mx-auto mb-12 max-w-xl text-center">
-          <p className="text-gradient text-xs font-bold uppercase tracking-[0.25em]">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-red-600">
             Free eligibility assessment
           </p>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
             Where do you really stand?
           </h1>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <span
+            className="mx-auto mt-4 block h-1 w-16 rounded-full bg-red-600"
+            aria-hidden
+          />
+          <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
             Eight quick questions — scored the way immigration systems actually
             score you. Your result goes straight to a senior consultant on
             WhatsApp.

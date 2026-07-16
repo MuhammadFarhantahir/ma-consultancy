@@ -1,12 +1,95 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChevronDown, Menu, X, Sparkles } from "lucide-react";
-import { SITE } from "@/lib/site";
-import { DESTINATIONS } from "@/lib/destinations";
+import { ChevronDown, Menu, Sparkles, X } from "lucide-react";
+import Logo from "./Logo";
+import { CATEGORIES, DESTINATIONS } from "@/lib/destinations";
+
+function NavLink({
+  href,
+  active,
+  children,
+  onClick,
+}: {
+  href: string;
+  active?: boolean;
+  children: React.ReactNode;
+  onClick?: () => void;
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      className={`relative px-3 py-2 text-sm font-semibold transition-colors ${
+        active ? "text-navy-900" : "text-slate-600 hover:text-navy-900"
+      }`}
+    >
+      {children}
+      {active && (
+        <span
+          className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-red-600"
+          aria-hidden
+        />
+      )}
+    </Link>
+  );
+}
+
+function Dropdown({
+  label,
+  active,
+  items,
+}: {
+  label: string;
+  active?: boolean;
+  items: { href: string; label: string; lead?: string }[];
+}) {
+  return (
+    <div className="group relative">
+      <button
+        type="button"
+        className={`relative flex items-center gap-1 px-3 py-2 text-sm font-semibold transition-colors ${
+          active ? "text-navy-900" : "text-slate-600 hover:text-navy-900"
+        }`}
+      >
+        {label}
+        <ChevronDown
+          className="size-3.5 transition-transform duration-300 group-hover:rotate-180"
+          aria-hidden
+        />
+        {active && (
+          <span
+            className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-red-600"
+            aria-hidden
+          />
+        )}
+      </button>
+      <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-2 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+        <div className="w-60 rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
+          {items.map((it) => (
+            <Link
+              key={it.href}
+              href={it.href}
+              className="flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-ivory hover:text-navy-900"
+            >
+              {it.lead && (
+                <span className="text-lg" aria-hidden>
+                  {it.lead}
+                </span>
+              )}
+              {it.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -17,85 +100,61 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => setOpen(false), [pathname]);
+
+  const catItems = CATEGORIES.map((c) => ({
+    href: `/visa-categories/${c.slug}/`,
+    label: c.name,
+  }));
+  const countryItems = DESTINATIONS.map((d) => ({
+    href: `/destinations/${d.slug}/`,
+    label: d.name,
+    lead: d.flag,
+  }));
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled || open
-          ? "glass-strong border-b border-white/5"
-          : "border-b border-transparent"
+          ? "bg-white/85 shadow-lg shadow-navy-900/5 backdrop-blur-xl"
+          : "border-b border-slate-200 bg-white"
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        {/* Logo */}
-        <Link
-          href="/"
-          className="flex items-center gap-2.5"
-          onClick={() => setOpen(false)}
-        >
-          <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-blue-500 via-violet-500 to-fuchsia-500 font-display text-sm font-bold text-white shadow-[0_6px_24px_-6px_rgba(139,92,246,0.7)]">
-            MA
-          </span>
-          <span className="font-display text-lg font-bold tracking-tight text-white">
-            {SITE.name}
-          </span>
+        <Link href="/" aria-label="MA Consultant — home">
+          <Logo size={44} />
         </Link>
 
-        {/* Desktop links */}
-        <div className="hidden items-center gap-1 md:flex">
-          <div className="group relative">
-            <button
-              type="button"
-              className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:text-white"
-            >
-              Destinations
-              <ChevronDown
-                className="size-4 transition-transform duration-300 group-hover:rotate-180"
-                aria-hidden
-              />
-            </button>
-            <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <div className="glass-strong w-64 rounded-2xl p-2 shadow-2xl">
-                {DESTINATIONS.map((d) => (
-                  <Link
-                    key={d.slug}
-                    href={`/destinations/${d.slug}/`}
-                    className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/5 hover:text-white"
-                  >
-                    <span className="text-xl" aria-hidden>
-                      {d.flag}
-                    </span>
-                    {d.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-          <Link
-            href="/assessment/"
-            className="rounded-full px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:text-white"
-          >
-            Free Assessment
-          </Link>
-          <Link
-            href="/contact/"
-            className="rounded-full px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:text-white"
-          >
-            Contact
-          </Link>
-          <Link
-            href="/assessment/"
-            className="ml-3 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 via-violet-500 to-fuchsia-500 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(139,92,246,0.8)] transition-all duration-300 hover:scale-[1.04] hover:shadow-[0_8px_36px_-6px_rgba(139,92,246,1)]"
-          >
-            <Sparkles className="size-4" aria-hidden />
-            Check Eligibility
-          </Link>
+        {/* Desktop */}
+        <div className="hidden items-center lg:flex">
+          <NavLink href="/" active={pathname === "/"}>
+            Home
+          </NavLink>
+          <NavLink href="/about/" active={pathname?.startsWith("/about")}>
+            About Us
+          </NavLink>
+          <NavLink href="/#services">Our Services</NavLink>
+          <Dropdown
+            label="Visa Categories"
+            active={pathname?.startsWith("/visa-categories")}
+            items={catItems}
+          />
+          <Dropdown
+            label="Countries"
+            active={pathname?.startsWith("/destinations")}
+            items={countryItems}
+          />
+          <NavLink href="/#success-stories">Success Stories</NavLink>
+          <NavLink href="/contact/" active={pathname?.startsWith("/contact")}>
+            Contact Us
+          </NavLink>
         </div>
 
         {/* Mobile toggle */}
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="grid size-10 place-items-center rounded-xl text-white md:hidden"
+          className="grid size-10 place-items-center rounded-lg text-navy-900 lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -105,42 +164,71 @@ export default function Navbar() {
 
       {/* Mobile panel */}
       {open && (
-        <div className="glass-strong border-t border-white/5 px-4 pb-6 pt-3 md:hidden">
-          <p className="px-2 pb-1 pt-2 text-xs font-bold uppercase tracking-widest text-zinc-500">
-            Destinations
-          </p>
-          {DESTINATIONS.map((d) => (
+        <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 pb-8 pt-3 lg:hidden">
+          {[
+            { href: "/", label: "Home" },
+            { href: "/about/", label: "About Us" },
+            { href: "/#services", label: "Our Services" },
+          ].map((l) => (
             <Link
-              key={d.slug}
-              href={`/destinations/${d.slug}/`}
+              key={l.href}
+              href={l.href}
               onClick={() => setOpen(false)}
-              className="flex items-center gap-3 rounded-xl px-3 py-3 text-[0.95rem] font-medium text-zinc-200 transition-colors hover:bg-white/5"
+              className="block rounded-lg px-3 py-3 text-[0.95rem] font-semibold text-navy-900 hover:bg-ivory"
             >
-              <span className="text-xl" aria-hidden>
-                {d.flag}
-              </span>
-              {d.name}
+              {l.label}
             </Link>
           ))}
-          <div className="my-3 border-t border-white/5" />
+
+          <p className="px-3 pb-1 pt-4 text-xs font-bold uppercase tracking-widest text-slate-400">
+            Visa Categories
+          </p>
+          {catItems.map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              onClick={() => setOpen(false)}
+              className="block rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-slate-600 hover:bg-ivory hover:text-navy-900"
+            >
+              {c.label}
+            </Link>
+          ))}
+
+          <p className="px-3 pb-1 pt-4 text-xs font-bold uppercase tracking-widest text-slate-400">
+            Countries
+          </p>
+          {countryItems.map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-slate-600 hover:bg-ivory hover:text-navy-900"
+            >
+              <span className="text-lg" aria-hidden>
+                {c.lead}
+              </span>
+              {c.label}
+            </Link>
+          ))}
+
+          {[
+            { href: "/#success-stories", label: "Success Stories" },
+            { href: "/contact/", label: "Contact Us" },
+          ].map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className="mt-1 block rounded-lg px-3 py-3 text-[0.95rem] font-semibold text-navy-900 hover:bg-ivory"
+            >
+              {l.label}
+            </Link>
+          ))}
+
           <Link
             href="/assessment/"
             onClick={() => setOpen(false)}
-            className="block rounded-xl px-3 py-3 text-[0.95rem] font-medium text-zinc-200 hover:bg-white/5"
-          >
-            Free Assessment
-          </Link>
-          <Link
-            href="/contact/"
-            onClick={() => setOpen(false)}
-            className="block rounded-xl px-3 py-3 text-[0.95rem] font-medium text-zinc-200 hover:bg-white/5"
-          >
-            Contact
-          </Link>
-          <Link
-            href="/assessment/"
-            onClick={() => setOpen(false)}
-            className="mt-4 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-500 via-violet-500 to-fuchsia-500 px-5 py-3.5 text-sm font-semibold text-white"
+            className="mt-5 flex items-center justify-center gap-2 rounded-full bg-navy-900 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-navy-700"
           >
             <Sparkles className="size-4" aria-hidden />
             Check Your Eligibility — Free

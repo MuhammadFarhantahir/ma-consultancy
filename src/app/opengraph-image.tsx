@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
 export const alt =
-  "MA Consultancy — Visa consultants for USA, Canada, Australia, Europe & New Zealand";
+  "MA Consultant — Visa & Immigration Services for USA, Canada, Australia, Europe & New Zealand";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,30 +17,40 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          backgroundColor: "#05050f",
-          backgroundImage:
-            "radial-gradient(circle at 15% 10%, rgba(59,130,246,0.35), transparent 45%), radial-gradient(circle at 85% 30%, rgba(139,92,246,0.35), transparent 45%), radial-gradient(circle at 50% 100%, rgba(217,70,239,0.28), transparent 50%)",
+          backgroundColor: "#f7f5f1",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <div
             style={{
               width: 64,
               height: 64,
-              borderRadius: 16,
+              borderRadius: 999,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "linear-gradient(135deg, #3b82f6, #8b5cf6, #d946ef)",
-              color: "#fff",
+              border: "5px solid #c8102e",
+              color: "#16305e",
               fontSize: 26,
               fontWeight: 700,
             }}
           >
             MA
           </div>
-          <div style={{ display: "flex", color: "#fff", fontSize: 34, fontWeight: 700 }}>
-            MA Consultancy
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", color: "#16305e", fontSize: 30, fontWeight: 700 }}>
+              MA CONSULTANT
+            </div>
+            <div
+              style={{
+                display: "flex",
+                color: "#c8102e",
+                fontSize: 15,
+                letterSpacing: 5,
+              }}
+            >
+              VISA & IMMIGRATION SERVICES
+            </div>
           </div>
         </div>
 
@@ -48,36 +58,39 @@ export default function OgImage() {
           <div
             style={{
               display: "flex",
-              color: "#ffffff",
-              fontSize: 92,
+              color: "#16305e",
+              fontSize: 84,
               fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: -3,
+              lineHeight: 1.08,
+              letterSpacing: -2,
             }}
           >
-            From Pakistan,
+            We Make Your
           </div>
           <div
             style={{
               display: "flex",
-              fontSize: 92,
+              alignItems: "baseline",
+              gap: 24,
+              color: "#16305e",
+              fontSize: 84,
               fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: -3,
-              backgroundImage: "linear-gradient(100deg, #60a5fa, #a78bfa, #e879f9)",
-              backgroundClip: "text",
-              color: "transparent",
+              lineHeight: 1.08,
+              letterSpacing: -2,
             }}
           >
-            to anywhere.
+            Global Dreams
+            <span style={{ color: "#c8102e", fontStyle: "italic" }}>
+              Possible.
+            </span>
           </div>
         </div>
 
         <div
           style={{
             display: "flex",
-            color: "rgba(228,228,231,0.75)",
-            fontSize: 30,
+            color: "#5b6472",
+            fontSize: 28,
           }}
         >
           Visa consultants · USA · Canada · Australia · Europe · New Zealand

@@ -17,9 +17,12 @@ import {
   Globe2,
 } from "lucide-react";
 
+export type VisaCategory = "tourist" | "work" | "study" | "family";
+
 export type VisaType = {
   name: string;
   icon: LucideIcon;
+  category: VisaCategory;
   description: string;
   processingTime: string;
   fee: string; // display string — indicative, disclaimed in UI
@@ -33,15 +36,66 @@ export type Destination = {
   flag: string;
   tagline: string;
   metaDescription: string;
-  /** Complete Tailwind literal — constructed class names get purged. */
-  gradient: string;
-  /** rgba used for hover glow shadows via inline --glow variable. */
-  glow: string;
   stats: { label: string; value: string }[];
   highlights: { icon: LucideIcon; title: string; description: string }[];
   visaTypes: VisaType[];
   faqs: { q: string; a: string }[];
 };
+
+export type Category = {
+  slug: string;
+  category: VisaCategory;
+  name: string;
+  icon: LucideIcon;
+  blurb: string;
+  metaDescription: string;
+};
+
+export const CATEGORIES: Category[] = [
+  {
+    slug: "tourist-visa",
+    category: "tourist",
+    name: "Tourist Visa",
+    icon: Plane,
+    blurb:
+      "Travel the world for tourism, family visits and leisure — visit visas for the USA, Canada, Australia, Schengen Europe and New Zealand.",
+    metaDescription:
+      "Tourist and visit visa services from Pakistan — USA B1/B2, Canada visit & Super Visa, Australia 600, Schengen and New Zealand visitor visas.",
+  },
+  {
+    slug: "work-visa",
+    category: "work",
+    name: "Work Visa",
+    icon: Briefcase,
+    blurb:
+      "Work opportunities across the globe — skilled migration, employer-sponsored permits and self-petition routes that lead to residence.",
+    metaDescription:
+      "Work visa and skilled immigration services from Pakistan — USA EB-2 NIW & EB-3, Canada Express Entry & PNP, Australia 189/190/491, Germany Opportunity Card, NZ skilled visas.",
+  },
+  {
+    slug: "study-visa",
+    category: "study",
+    name: "Study Visa",
+    icon: GraduationCap,
+    blurb:
+      "Study in top universities worldwide — admissions, financial files and interview preparation with post-study work rights in view.",
+    metaDescription:
+      "Study visa services from Pakistan — USA F-1, Canada study permits, Australia subclass 500, low-tuition Europe and New Zealand student visas.",
+  },
+  {
+    slug: "family-visa",
+    category: "family",
+    name: "Family Visa",
+    icon: Users,
+    blurb:
+      "Reunite with your loved ones abroad — spouse, children and parent visas with relationship evidence prepared properly.",
+    metaDescription:
+      "Family, spouse and partner visa services from Pakistan — USA family immigration, Canada spousal sponsorship and Australia partner visas.",
+  },
+];
+
+export const getCategory = (slug: string) =>
+  CATEGORIES.find((c) => c.slug === slug);
 
 export const DESTINATIONS: Destination[] = [
   {
@@ -52,8 +106,6 @@ export const DESTINATIONS: Destination[] = [
     tagline: "The world's biggest economy — and its most powerful passport stamp.",
     metaDescription:
       "USA visa consultants in Pakistan. F-1 student visas, B1/B2 visit visas, EB-2 NIW and EB-3 work immigration — expert guidance from file to interview.",
-    gradient: "from-blue-600 via-indigo-500 to-red-500",
-    glow: "rgba(99, 102, 241, 0.45)",
     stats: [
       { label: "Success rate", value: "93%" },
       { label: "Typical processing", value: "3–8 wks" },
@@ -89,6 +141,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Student Visa (F-1)",
         icon: GraduationCap,
+        category: "study",
         description:
           "For full-time study at a US university, college or language school. We handle admissions, I-20, DS-160 and interview prep.",
         processingTime: "3–8 weeks after I-20",
@@ -104,6 +157,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Visit Visa (B1/B2)",
         icon: Plane,
+        category: "tourist",
         description:
           "Tourism, family visits and business trips. We build a convincing file and coach you for the consular interview.",
         processingTime: "Interview wait varies",
@@ -119,6 +173,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "EB-2 NIW (National Interest Waiver)",
         icon: Award,
+        category: "work",
         description:
           "A green card for professionals with advanced degrees or exceptional ability — no employer or job offer needed. Ideal for doctors, engineers and researchers.",
         processingTime: "12–24 months",
@@ -133,6 +188,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "EB-3 Skilled Worker",
         icon: Briefcase,
+        category: "work",
         description:
           "Employment-based green card via a US employer sponsor with an approved labour certification (PERM).",
         processingTime: "18–36 months",
@@ -146,6 +202,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Family Immigration",
         icon: Users,
+        category: "family",
         description:
           "Sponsored by a US-citizen or green-card-holding spouse, parent, child or sibling. We prepare the full I-130 petition package.",
         processingTime: "1–10 years by category",
@@ -188,8 +245,6 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Immigration-friendly, family-first — the clearest road to a second passport.",
     metaDescription:
       "Canada visa consultants in Pakistan. Study permits, Express Entry, Provincial Nominee Programs, visit visas and spousal sponsorship — end-to-end guidance.",
-    gradient: "from-red-600 via-rose-500 to-orange-500",
-    glow: "rgba(244, 63, 94, 0.45)",
     stats: [
       { label: "Success rate", value: "96%" },
       { label: "Typical processing", value: "8–16 wks" },
@@ -225,6 +280,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Study Permit",
         icon: GraduationCap,
+        category: "study",
         description:
           "Full-time study at a designated learning institution, with a Post-Graduation Work Permit that leads to PR.",
         processingTime: "8–14 weeks",
@@ -240,6 +296,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Express Entry (FSW)",
         icon: TrendingUp,
+        category: "work",
         description:
           "Canada's flagship skilled-immigration system. We optimise your CRS score and manage your profile through the draw.",
         processingTime: "6–12 months",
@@ -254,6 +311,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Provincial Nominee (PNP)",
         icon: Landmark,
+        category: "work",
         description:
           "Provinces nominate workers in demand — a nomination adds 600 CRS points and virtually guarantees an invitation.",
         processingTime: "9–18 months",
@@ -267,6 +325,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Visit / Super Visa",
         icon: Plane,
+        category: "tourist",
         description:
           "Tourist visas for up to 6 months, and the 5-year multiple-entry Super Visa for parents and grandparents.",
         processingTime: "4–12 weeks",
@@ -281,6 +340,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Spousal Sponsorship",
         icon: HeartPulse,
+        category: "family",
         description:
           "Canadian citizens and PRs can sponsor a spouse. We prepare relationship evidence that leaves no room for doubt.",
         processingTime: "~12 months",
@@ -323,8 +383,6 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Points-tested pathways to the world's most liveable cities.",
     metaDescription:
       "Australia visa consultants in Pakistan. Student visas (subclass 500), skilled migration 189/190/491, visitor visas and partner visas — maximise your points.",
-    gradient: "from-amber-500 via-orange-500 to-yellow-400",
-    glow: "rgba(245, 158, 11, 0.45)",
     stats: [
       { label: "Success rate", value: "94%" },
       { label: "Typical processing", value: "4–12 wks" },
@@ -360,6 +418,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Student Visa (Subclass 500)",
         icon: GraduationCap,
+        category: "study",
         description:
           "Study at any CRICOS-registered institution with part-time work rights (48 hrs/fortnight) for you and your spouse.",
         processingTime: "4–10 weeks",
@@ -375,6 +434,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Skilled Independent (189)",
         icon: Award,
+        category: "work",
         description:
           "Permanent residence with no sponsor and no state obligation — pure points. The gold standard of Australian visas.",
         processingTime: "6–18 months",
@@ -390,6 +450,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Skilled Nominated (190 / 491)",
         icon: Landmark,
+        category: "work",
         description:
           "State nomination adds 5–15 points. The 491 regional route is the realistic pathway for many Pakistani professionals.",
         processingTime: "6–18 months",
@@ -403,6 +464,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Visitor Visa (Subclass 600)",
         icon: Plane,
+        category: "tourist",
         description:
           "Tourism and family visits up to 12 months. Fully online — no embassy visit needed.",
         processingTime: "2–6 weeks",
@@ -417,6 +479,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Partner Visa (309/100)",
         icon: HeartPulse,
+        category: "family",
         description:
           "For spouses of Australian citizens and PRs. We compile the four pillars of relationship evidence properly.",
         processingTime: "12–24 months",
@@ -459,8 +522,6 @@ export const DESTINATIONS: Destination[] = [
     tagline: "27 countries, one visa — study, work and travel across a continent.",
     metaDescription:
       "Schengen and Europe visa consultants in Pakistan. Visit visas, Germany Opportunity Card, low-tuition study in Italy & Germany, and EU work permits.",
-    gradient: "from-blue-700 via-indigo-600 to-violet-600",
-    glow: "rgba(124, 58, 237, 0.45)",
     stats: [
       { label: "Success rate", value: "91%" },
       { label: "Typical processing", value: "2–8 wks" },
@@ -496,6 +557,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Schengen Visit Visa (Type C)",
         icon: Plane,
+        category: "tourist",
         description:
           "Tourism, business or family visits up to 90 days across the whole Schengen area. We pick the right embassy and build a refusal-proof file.",
         processingTime: "2–6 weeks",
@@ -511,6 +573,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Germany Opportunity Card",
         icon: Award,
+        category: "work",
         description:
           "The Chancenkarte — a points-based job-seeker visa. Move to Germany for up to a year to find skilled work, no job offer required.",
         processingTime: "6–12 weeks",
@@ -525,6 +588,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Study in Europe",
         icon: GraduationCap,
+        category: "study",
         description:
           "Italy, Germany, France, Hungary and more — public universities with minimal tuition, scholarships like DAAD and Invest Your Talent, and post-study work options.",
         processingTime: "4–12 weeks",
@@ -539,6 +603,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "EU Work Permits",
         icon: Briefcase,
+        category: "work",
         description:
           "Employer-sponsored permits for Poland, Portugal, Malta, Croatia and beyond — plus the EU Blue Card for high earners.",
         processingTime: "6–16 weeks",
@@ -581,8 +646,6 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Small country, huge quality of life — and refreshingly clear rules.",
     metaDescription:
       "New Zealand visa consultants in Pakistan. Student visas, Skilled Migrant Category, Accredited Employer Work Visas and visitor visas — honest, expert guidance.",
-    gradient: "from-teal-500 via-emerald-500 to-cyan-400",
-    glow: "rgba(16, 185, 129, 0.45)",
     stats: [
       { label: "Success rate", value: "92%" },
       { label: "Typical processing", value: "4–10 wks" },
@@ -618,6 +681,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Student Visa",
         icon: GraduationCap,
+        category: "study",
         description:
           "Study at universities and Te Pūkenga institutes with part-time work rights and a post-study work visa waiting at the end.",
         processingTime: "4–8 weeks",
@@ -632,6 +696,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Skilled Migrant Category",
         icon: Award,
+        category: "work",
         description:
           "Residence via the 6-point system — points from qualifications, NZ registration or income, plus a skilled job offer.",
         processingTime: "6–12 months",
@@ -646,6 +711,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Accredited Employer Work Visa",
         icon: Briefcase,
+        category: "work",
         description:
           "Sponsored work visa with NZ-accredited employers — the main gateway for drivers, trades, hospitality and care workers.",
         processingTime: "6–10 weeks",
@@ -660,6 +726,7 @@ export const DESTINATIONS: Destination[] = [
       {
         name: "Visitor Visa",
         icon: Plane,
+        category: "tourist",
         description:
           "Tourism and family visits up to 9 months. Straightforward online process — when the file is built right.",
         processingTime: "3–6 weeks",
