@@ -25,9 +25,12 @@ nginx vhost: `/etc/nginx/sites-available/maconsultancy` · TLS: Let's Encrypt (a
 DNS: Cloudflare zone `maconsultancy.uk` (A @ and www → 51.222.108.54, DNS-only; MX/TXT are Microsoft 365 mail — do not touch).
 
 **Design previews** (noindexed — for comparison only):
-- **https://classic.maconsultancy.uk — "MA Consultant" classic corporate, modernized (navy/red, Playfair + Great Vibes). Built properly on the git branch `classic-redesign`; to promote: `git checkout main && git merge classic-redesign && npm run build && rsync -az --delete out/ primaryhub-new:/var/www/ma-consultancy/`**
+- **https://overseas.maconsultancy.uk — branch `overseas-photos`: classic design + overseas vibe (sky/clouds hero, real Unsplash landmark photos as postcard fan + country-card headers in `public/images/`, boarding-pass assessment preview, PK→world route strip)**
+- **https://classic.maconsultancy.uk — branch `classic-redesign`: "MA Consultant" classic corporate, modernized (navy/red, animated SVG monuments + planes)**
 - https://gold.maconsultancy.uk — premium dark + gold (throwaway sed-variant)
 - https://editorial.maconsultancy.uk — light editorial (throwaway sed-variant)
+
+To promote a branch: `git checkout main && git merge <branch> && npm run build && rsync -az --delete out/ primaryhub-new:/var/www/ma-consultancy/`
 
 Preview builds of the branch use `NEXT_PUBLIC_SITE_URL=https://classic.maconsultancy.uk npm run build` (sets canonical URL + noindex); production builds use plain `npm run build`.
 
