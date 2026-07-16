@@ -36,6 +36,8 @@ export type Destination = {
   flag: string;
   tagline: string;
   metaDescription: string;
+  /** Real landmark photo (public/images/, Unsplash license). */
+  image?: string;
   stats: { label: string; value: string }[];
   highlights: { icon: LucideIcon; title: string; description: string }[];
   visaTypes: VisaType[];
@@ -106,6 +108,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "The world's biggest economy — and its most powerful passport stamp.",
     metaDescription:
       "USA visa consultants in Pakistan. F-1 student visas, B1/B2 visit visas, EB-2 NIW and EB-3 work immigration — expert guidance from file to interview.",
+    image: "/images/usa.jpg",
     stats: [
       { label: "Success rate", value: "93%" },
       { label: "Typical processing", value: "3–8 wks" },
@@ -245,6 +248,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Immigration-friendly, family-first — the clearest road to a second passport.",
     metaDescription:
       "Canada visa consultants in Pakistan. Study permits, Express Entry, Provincial Nominee Programs, visit visas and spousal sponsorship — end-to-end guidance.",
+    image: "/images/canada.jpg",
     stats: [
       { label: "Success rate", value: "96%" },
       { label: "Typical processing", value: "8–16 wks" },
@@ -383,6 +387,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Points-tested pathways to the world's most liveable cities.",
     metaDescription:
       "Australia visa consultants in Pakistan. Student visas (subclass 500), skilled migration 189/190/491, visitor visas and partner visas — maximise your points.",
+    image: "/images/australia.jpg",
     stats: [
       { label: "Success rate", value: "94%" },
       { label: "Typical processing", value: "4–12 wks" },
@@ -522,6 +527,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "27 countries, one visa — study, work and travel across a continent.",
     metaDescription:
       "Schengen and Europe visa consultants in Pakistan. Visit visas, Germany Opportunity Card, low-tuition study in Italy & Germany, and EU work permits.",
+    image: "/images/europe.jpg",
     stats: [
       { label: "Success rate", value: "91%" },
       { label: "Typical processing", value: "2–8 wks" },
@@ -646,6 +652,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Small country, huge quality of life — and refreshingly clear rules.",
     metaDescription:
       "New Zealand visa consultants in Pakistan. Student visas, Skilled Migrant Category, Accredited Employer Work Visas and visitor visas — honest, expert guidance.",
+    image: "/images/new-zealand.jpg",
     stats: [
       { label: "Success rate", value: "92%" },
       { label: "Typical processing", value: "4–10 wks" },

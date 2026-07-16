@@ -42,16 +42,28 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ivory">
-      {/* Soft color washes */}
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#e7f1fb] via-[#f6f2ea] to-ivory">
+      {/* Warm horizon glow behind the skyline */}
+      <div
+        className="absolute bottom-24 right-[6%] size-80 rounded-full bg-gradient-to-b from-amber-200/60 to-red-200/30 blur-3xl"
+        aria-hidden
+      />
       <div
         className="absolute -left-32 -top-32 size-[30rem] rounded-full bg-navy-900/[0.05] blur-3xl"
         aria-hidden
       />
+      {/* Faint passport stamp */}
       <div
-        className="absolute -right-24 top-16 size-[26rem] rounded-full bg-red-600/[0.06] blur-3xl"
+        className="absolute right-[10%] top-24 hidden rotate-12 rounded-xl border-[3px] border-dashed border-navy-900/15 px-5 py-2.5 text-center lg:block"
         aria-hidden
-      />
+      >
+        <p className="text-[10px] font-black uppercase tracking-[0.25em] text-navy-900/20">
+          PK → World
+        </p>
+        <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-red-600/25">
+          ✈ Approved
+        </p>
+      </div>
       <Monuments />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-48 pt-14 sm:px-6 sm:pb-64 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:pb-60">
@@ -130,55 +142,66 @@ function Hero() {
               </p>
             </div>
           </Reveal>
+          <Reveal delay={460}>
+            <div className="mt-7 flex max-w-lg items-center gap-3">
+              <span className="flex shrink-0 items-center gap-2 text-sm font-bold text-navy-900">
+                <span className="text-xl" aria-hidden>
+                  🇵🇰
+                </span>
+                Pakistan
+              </span>
+              <span
+                className="relative flex-1 border-t-2 border-dashed border-navy-900/25"
+                aria-hidden
+              >
+                <span className="absolute -top-2.5 right-0 text-sm">✈️</span>
+              </span>
+              <span
+                className="flex shrink-0 gap-1.5 text-xl tracking-tight"
+                aria-hidden
+              >
+                🇺🇸🇨🇦🇦🇺🇪🇺🇳🇿
+              </span>
+            </div>
+          </Reveal>
         </div>
 
-        {/* Brand mark with floating stat chips */}
+        {/* Postcards from abroad — real landmark photos */}
         <Reveal delay={200} className="hidden lg:block">
-          <div className="relative flex flex-col items-center">
-            <div
-              className="absolute -inset-10 rounded-full bg-white/60 blur-2xl"
-              aria-hidden
-            />
-            <Logo size={280} withWordmark={false} className="relative" />
-            <p className="relative mt-5 font-display text-3xl font-bold tracking-[0.08em] text-navy-900">
-              MA CONSULTANT
-            </p>
-            <p className="relative mt-1.5 text-[11px] font-semibold uppercase tracking-[0.35em] text-red-600">
-              — Visa &amp; Immigration Services —
-            </p>
-
-            <div className="animate-float absolute -left-8 top-2 flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xl shadow-navy-900/10">
-              <span className="text-xl" aria-hidden>
-                🇨🇦
-              </span>
-              <div>
-                <p className="font-sans text-xs font-bold text-navy-900">
-                  96% success
-                </p>
-                <p className="text-[10px] text-slate-500">study permits</p>
+          <div className="relative h-[440px]">
+            {[
+              { src: "/images/uk.jpg", city: "London", flag: "🇬🇧", left: "0%", top: "10%", rot: "-8deg", z: 10, d: "0s" },
+              { src: "/images/usa.jpg", city: "New York", flag: "🇺🇸", left: "24%", top: "0%", rot: "-2deg", z: 20, d: "-1.8s" },
+              { src: "/images/europe.jpg", city: "Paris", flag: "🇫🇷", left: "48%", top: "6%", rot: "4deg", z: 30, d: "-3.4s" },
+              { src: "/images/australia.jpg", city: "Sydney", flag: "🇦🇺", left: "70%", top: "16%", rot: "9deg", z: 20, d: "-5.2s" },
+            ].map((p) => (
+              <div
+                key={p.city}
+                className="animate-float absolute w-44"
+                style={{
+                  left: p.left,
+                  top: p.top,
+                  rotate: p.rot,
+                  zIndex: p.z,
+                  animationDelay: p.d,
+                }}
+              >
+                <div className="overflow-hidden rounded-t-[4.5rem] rounded-b-2xl border-[5px] border-white bg-white shadow-2xl shadow-navy-900/25 transition-transform duration-300 hover:scale-[1.04]">
+                  <img
+                    src={p.src}
+                    alt={`${p.city} landmark`}
+                    className="h-56 w-full object-cover"
+                  />
+                  <div className="flex items-center justify-center gap-1.5 py-2.5 font-sans text-xs font-bold text-navy-900">
+                    <span aria-hidden>{p.flag}</span>
+                    {p.city}
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className="animate-float absolute -right-4 top-24 flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xl shadow-navy-900/10 [animation-delay:-2.5s]">
-              <span className="text-xl" aria-hidden>
-                ✈️
-              </span>
-              <div>
-                <p className="font-sans text-xs font-bold text-navy-900">
-                  12,700+ visas
-                </p>
-                <p className="text-[10px] text-slate-500">since 2011</p>
-              </div>
-            </div>
-            <div className="animate-float absolute -bottom-6 left-4 flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xl shadow-navy-900/10 [animation-delay:-4.5s]">
-              <span className="text-xl" aria-hidden>
-                🇦🇺
-              </span>
-              <div>
-                <p className="font-sans text-xs font-bold text-navy-900">
-                  PR from day one
-                </p>
-                <p className="text-[10px] text-slate-500">subclass 189</p>
-              </div>
+            ))}
+            {/* Small brand seal over the fan */}
+            <div className="absolute -bottom-8 right-2 z-40 rounded-full border border-slate-200 bg-white/95 p-3 shadow-xl">
+              <Logo size={64} withWordmark={false} />
             </div>
           </div>
         </Reveal>
@@ -356,38 +379,77 @@ function AssessmentBand() {
                 </Link>
               </div>
 
-              {/* Mini preview */}
+              {/* Boarding-pass preview */}
               <div
-                className="rounded-2xl border border-slate-200 bg-ivory p-6 sm:p-8"
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg"
                 aria-hidden
               >
-                <div className="flex items-center justify-between text-xs text-slate-500">
-                  <span>Question 3 of 8</span>
-                  <span>~60 seconds</span>
+                <div className="flex items-center justify-between bg-navy-900 px-5 py-3">
+                  <span className="font-display text-sm font-bold tracking-wide text-white">
+                    MA CONSULTANT
+                  </span>
+                  <span className="text-[10px] font-bold tracking-[0.3em] text-slate-300">
+                    BOARDING PASS
+                  </span>
                 </div>
-                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200">
-                  <div className="h-full w-[37%] rounded-full bg-gradient-to-r from-navy-900 to-red-600" />
+                <div className="flex items-center gap-3 px-5 pt-4">
+                  <div>
+                    <p className="font-display text-2xl font-bold text-navy-900">
+                      PAK
+                    </p>
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                      Pakistan
+                    </p>
+                  </div>
+                  <div className="relative mx-1 flex-1 border-t-2 border-dashed border-slate-300">
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-sm">
+                      ✈️
+                    </span>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-display text-2xl font-bold text-red-600">
+                      ???
+                    </p>
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                      Your dream
+                    </p>
+                  </div>
                 </div>
-                <p className="mt-6 font-display text-xl font-bold text-navy-900">
-                  Your age bracket?
-                </p>
-                <div className="mt-4 grid grid-cols-2 gap-2.5">
-                  {["18–29", "30–39", "40–49", "50+"].map((o, i) => (
-                    <div
-                      key={o}
-                      className={`rounded-lg px-4 py-3 text-sm font-medium ${
-                        i === 0
-                          ? "border border-navy-900 bg-navy-900/5 text-navy-900"
-                          : "border border-slate-200 bg-white text-slate-500"
-                      }`}
-                    >
-                      {o}
-                    </div>
-                  ))}
+                <div className="px-5 pb-4 pt-4">
+                  <div className="flex items-center justify-between text-xs text-slate-500">
+                    <span>Question 3 of 8</span>
+                    <span>~60 seconds</span>
+                  </div>
+                  <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-200">
+                    <div className="h-full w-[37%] rounded-full bg-gradient-to-r from-navy-900 to-red-600" />
+                  </div>
+                  <p className="mt-4 font-display text-lg font-bold text-navy-900">
+                    Your age bracket?
+                  </p>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    {["18–29", "30–39", "40–49", "50+"].map((o, i) => (
+                      <div
+                        key={o}
+                        className={`rounded-lg px-4 py-2.5 text-sm font-medium ${
+                          i === 0
+                            ? "border border-navy-900 bg-navy-900/5 text-navy-900"
+                            : "border border-slate-200 bg-white text-slate-500"
+                        }`}
+                      >
+                        {o}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="mt-5 flex items-center gap-3 rounded-xl bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-700">
-                  <span className="text-base">📲</span>
-                  Results delivered on WhatsApp with expert advice
+                <div className="relative border-t-2 border-dashed border-slate-200">
+                  <span className="absolute -left-3 -top-3 size-6 rounded-full border border-slate-200 bg-white" />
+                  <span className="absolute -right-3 -top-3 size-6 rounded-full border border-slate-200 bg-white" />
+                </div>
+                <div className="flex items-center justify-between px-5 py-4">
+                  <div className="h-9 w-36 rounded-sm opacity-80 [background:repeating-linear-gradient(90deg,#16305e_0_2px,transparent_2px_5px)]" />
+                  <span className="-rotate-6 rounded-md border-[3px] border-red-600/70 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-[0.2em] text-red-600/80">
+                    Approved
+                  </span>
                 </div>
               </div>
             </div>

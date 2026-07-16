@@ -50,6 +50,22 @@
   }
 }
 
+/* Clouds drifting across the hero sky */
+.cloud {
+  position: absolute;
+  animation: cloud-drift linear infinite;
+  will-change: transform;
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-25vw);
+  }
+  to {
+    transform: translateX(115vw);
+  }
+}
+
 /* Planes flying along CSS offset-paths */
 .plane-fly {
   position: absolute;

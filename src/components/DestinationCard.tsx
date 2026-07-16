@@ -18,15 +18,33 @@ export default function DestinationCard({
         size === "compact" ? "p-5" : "p-7"
       }`}
     >
+      {d.image && size !== "compact" && (
+        <div className="relative -mx-7 -mt-7 mb-6 h-44 overflow-hidden rounded-t-3xl">
+          <img
+            src={d.image}
+            alt={`${d.name} landmark`}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <span
+            className="absolute left-3 top-3 grid size-9 place-items-center rounded-full bg-white/95 text-lg shadow-md"
+            aria-hidden
+          >
+            {d.flag}
+          </span>
+        </div>
+      )}
       <div className="flex items-center gap-4">
-        <span
-          className={`grid shrink-0 place-items-center rounded-xl bg-ivory ${
-            size === "compact" ? "size-11 text-2xl" : "size-14 text-3xl"
-          }`}
-          aria-hidden
-        >
-          {d.flag}
-        </span>
+        {(!d.image || size === "compact") && (
+          <span
+            className={`grid shrink-0 place-items-center rounded-xl bg-ivory ${
+              size === "compact" ? "size-11 text-2xl" : "size-14 text-3xl"
+            }`}
+            aria-hidden
+          >
+            {d.flag}
+          </span>
+        )}
         <h3
           className={`font-bold tracking-tight text-navy-900 ${
             size === "compact" ? "text-base" : "text-xl"

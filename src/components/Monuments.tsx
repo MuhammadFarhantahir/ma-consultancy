@@ -10,6 +10,23 @@ const bob = (dur: number, delay: number): CSSProperties => ({
   animation: `monument-float ${dur}s ease-in-out ${delay}s infinite`,
 });
 
+function Cloud({
+  className = "",
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <svg viewBox="0 0 120 44" className={className} style={style} aria-hidden>
+      <path
+        d="M14 37 a12 12 0 0 1 2 -22 a16 16 0 0 1 30 -7 a14 14 0 0 1 25 4 a12 12 0 0 1 7 22 q-2 3 -8 3 H22 q-6 0 -8 -3 Z"
+        fill="#ffffff"
+      />
+    </svg>
+  );
+}
+
 function Plane({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 40" className={className} aria-hidden>
@@ -57,6 +74,26 @@ export default function Monuments() {
       className="pointer-events-none absolute inset-0"
       style={{ perspective: "1100px" }}
     >
+      {/* ---- Drifting clouds ---- */}
+      <div className="absolute inset-x-0 top-0 h-2/3 overflow-hidden">
+        <Cloud
+          className="cloud w-36 opacity-80 sm:w-44"
+          style={{ top: "8%", animationDuration: "95s", animationDelay: "-30s" }}
+        />
+        <Cloud
+          className="cloud w-24 opacity-60 sm:w-28"
+          style={{ top: "30%", animationDuration: "70s", animationDelay: "-55s" }}
+        />
+        <Cloud
+          className="cloud w-16 opacity-50"
+          style={{ top: "18%", animationDuration: "115s", animationDelay: "-80s" }}
+        />
+        <Cloud
+          className="cloud w-28 opacity-70 sm:w-32"
+          style={{ top: "48%", animationDuration: "85s", animationDelay: "-12s" }}
+        />
+      </div>
+
       {/* ---- Back depth layer: faded skyline + flight arcs ---- */}
       <div
         className="absolute inset-x-0 bottom-0 h-48 sm:h-64 lg:h-80"
