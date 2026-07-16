@@ -11,8 +11,8 @@ import AnimatedCounter from "@/components/AnimatedCounter";
 import CtaBand from "@/components/CtaBand";
 import DestinationCard from "@/components/DestinationCard";
 import Faq from "@/components/Faq";
-import LandmarksArt from "@/components/LandmarksArt";
 import Logo from "@/components/Logo";
+import Monuments from "@/components/Monuments";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import ServiceCard from "@/components/ServiceCard";
@@ -52,9 +52,9 @@ function Hero() {
         className="absolute -right-24 top-16 size-[26rem] rounded-full bg-red-600/[0.06] blur-3xl"
         aria-hidden
       />
-      <LandmarksArt className="absolute inset-x-0 bottom-0 h-52 text-navy-900/[0.09] sm:h-64" />
+      <Monuments />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-36 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:pb-44">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-48 pt-14 sm:px-6 sm:pb-64 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:pb-60">
         <div>
           <Reveal>
             <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-red-600">

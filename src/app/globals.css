@@ -39,6 +39,36 @@
   }
 }
 
+/* Gentle bob for monument groups (transform-box set inline) */
+@keyframes monument-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-0.4deg);
+  }
+}
+
+/* Planes flying along CSS offset-paths */
+.plane-fly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  offset-rotate: auto;
+  animation: fly linear infinite;
+  will-change: offset-distance;
+}
+
+@keyframes fly {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
 /* Dotted world-map texture for navy panels */
 @utility bg-dots {
   background-image: radial-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1px);
