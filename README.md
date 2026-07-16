@@ -1,7 +1,9 @@
-# MA Consultancy — Visa Consultancy Website
+# MA Consultant — Visa & Immigration Services Website
 
-Marketing site for MA Consultancy: visa consultants helping Pakistani clients reach the
-USA, Canada, Australia, Europe (Schengen) and New Zealand.
+Marketing site for MA Consultant: visa consultants helping Pakistani clients reach the
+USA, Canada, Australia, Europe (Schengen) and New Zealand. Live design: classic navy/red
+"overseas" theme — real landmark photography, animated monuments skyline, flying planes,
+boarding-pass assessment, WhatsApp-first lead funnel.
 
 Built with Next.js 15 (App Router) + Tailwind CSS v4, exported as a **pure static site**
 (`out/`) — no backend. All lead capture happens through WhatsApp deep links and email.
@@ -24,13 +26,14 @@ npm run build && rsync -az --delete out/ primaryhub-new:/var/www/ma-consultancy/
 nginx vhost: `/etc/nginx/sites-available/maconsultancy` · TLS: Let's Encrypt (auto-renews via certbot) ·
 DNS: Cloudflare zone `maconsultancy.uk` (A @ and www → 51.222.108.54, DNS-only; MX/TXT are Microsoft 365 mail — do not touch).
 
-**Design previews** (noindexed — for comparison only):
-- **https://overseas.maconsultancy.uk — branch `overseas-photos`: classic design + overseas vibe (sky/clouds hero, real Unsplash landmark photos as postcard fan + country-card headers in `public/images/`, boarding-pass assessment preview, PK→world route strip)**
-- **https://classic.maconsultancy.uk — branch `classic-redesign`: "MA Consultant" classic corporate, modernized (navy/red, animated SVG monuments + planes)**
-- https://gold.maconsultancy.uk — premium dark + gold (throwaway sed-variant)
-- https://editorial.maconsultancy.uk — light editorial (throwaway sed-variant)
+**PROMOTED July 15, 2026:** the `overseas-photos` design is now `main` and live on maconsultancy.uk.
 
-To promote a branch: `git checkout main && git merge <branch> && npm run build && rsync -az --delete out/ primaryhub-new:/var/www/ma-consultancy/`
+**Old previews** (noindexed; safe to delete once the client is settled — remove server blocks from
+`/etc/nginx/sites-available/maconsultancy-previews`, the `/var/www/ma-{overseas,classic,gold,editorial}`
+roots, their DNS A records, and their certbot certs):
+- https://overseas.maconsultancy.uk — same as main now
+- https://classic.maconsultancy.uk — classic without photos (branch `classic-redesign`)
+- https://gold.maconsultancy.uk / https://editorial.maconsultancy.uk — old gradient-era sed-variants
 
 Preview builds of the branch use `NEXT_PUBLIC_SITE_URL=https://classic.maconsultancy.uk npm run build` (sets canonical URL + noindex); production builds use plain `npm run build`.
 
