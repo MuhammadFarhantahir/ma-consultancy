@@ -24,9 +24,12 @@ npm run build && rsync -az --delete out/ primaryhub-new:/var/www/ma-consultancy/
 nginx vhost: `/etc/nginx/sites-available/maconsultancy` · TLS: Let's Encrypt (auto-renews via certbot) ·
 DNS: Cloudflare zone `maconsultancy.uk` (A @ and www → 51.222.108.54, DNS-only; MX/TXT are Microsoft 365 mail — do not touch).
 
-**Design previews** (noindexed, same content, alternate themes — for comparison only):
-- https://gold.maconsultancy.uk — premium dark + gold, Playfair Display serif
-- https://editorial.maconsultancy.uk — light editorial, Fraunces serif
+**Design previews** (noindexed — for comparison only):
+- **https://classic.maconsultancy.uk — "MA Consultant" classic corporate, modernized (navy/red, Playfair + Great Vibes). Built properly on the git branch `classic-redesign`; to promote: `git checkout main && git merge classic-redesign && npm run build && rsync -az --delete out/ primaryhub-new:/var/www/ma-consultancy/`**
+- https://gold.maconsultancy.uk — premium dark + gold (throwaway sed-variant)
+- https://editorial.maconsultancy.uk — light editorial (throwaway sed-variant)
+
+Preview builds of the branch use `NEXT_PUBLIC_SITE_URL=https://classic.maconsultancy.uk npm run build` (sets canonical URL + noindex); production builds use plain `npm run build`.
 
 Regenerate with `design-variants/build.sh` (clones the repo, applies theme via sed + CSS token overrides, builds both; deploy to `/var/www/ma-gold` and `/var/www/ma-editorial`, vhost `maconsultancy-previews`). To promote a variant to the main site, apply its sed list + appended `@theme` block from that script to this repo.
 
