@@ -48,7 +48,15 @@ export async function middleware(req: NextRequest) {
   const needed = isAdmin ? "ADMIN" : "CLIENT";
 
   if (role !== needed) {
-    return NextResponse.redirect(new URL(loginPath, req.url));
+    // Behind nginx, req.url is the internal 127.0.0.1:PORT address — building
+    // the redirect from it sends users to a dead host. Use the forwarded
+    // host/proto (nginx passes the real Host and X-Forwarded-Proto) so they
+    // land on the public URL.
+    const proto =
+      req.headers.get("x-forwarded-proto") ??
+      req.nextUrl.protocol.replace(":", "");
+    const host = req.headers.get("host") ?? req.nextUrl.host;
+    return NextResponse.redirect(`${proto}://${host}${loginPath}`);
   }
   return NextResponse.next();
 }
