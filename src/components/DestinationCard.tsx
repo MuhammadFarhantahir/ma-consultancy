@@ -1,23 +1,34 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { Destination } from "@/lib/destinations";
+import type { CatalogCountry } from "@/lib/catalog";
 
 type Props = {
-  destination: Destination;
+  destination: CatalogCountry;
   size?: "default" | "compact";
+  /** Position in a ranked list — shows a small numbered badge. */
+  rank?: number;
 };
 
 export default function DestinationCard({
   destination: d,
   size = "default",
+  rank,
 }: Props) {
   return (
     <Link
       href={`/destinations/${d.slug}/`}
-      className={`group flex h-full flex-col rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-navy-900/20 hover:shadow-[0_24px_60px_-24px_rgba(22,48,94,0.35)] ${
+      className={`group relative flex h-full flex-col rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-navy-900/20 hover:shadow-[0_24px_60px_-24px_rgba(22,48,94,0.35)] ${
         size === "compact" ? "p-5" : "p-7"
       }`}
     >
+      {rank != null && (
+        <span
+          className="absolute right-4 top-4 z-10 grid size-8 place-items-center rounded-full bg-navy-900 font-display text-xs font-bold text-white shadow-md"
+          aria-hidden
+        >
+          {rank}
+        </span>
+      )}
       {d.image && size !== "compact" && (
         <div className="relative -mx-7 -mt-7 mb-6 h-44 overflow-hidden rounded-t-3xl">
           <img

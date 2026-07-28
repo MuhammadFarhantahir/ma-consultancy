@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Great_Vibes, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import TopBar from "@/components/TopBar";
-import Footer from "@/components/Footer";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { IS_PREVIEW, SITE } from "@/lib/site";
 
 const playfair = Playfair_Display({
@@ -91,11 +87,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${inter.variable} ${greatVibes.variable}`}
     >
       <body className="antialiased">
-        <TopBar />
-        <Navbar />
         {children}
-        <Footer />
-        <WhatsAppFloat />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

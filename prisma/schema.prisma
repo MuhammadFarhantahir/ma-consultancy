@@ -1,0 +1,120 @@
+// MA Consultancy — visa catalog + client document portal.
+// SQLite has no native enums, so role/status are String fields validated in
+// app code via the unions in src/lib/status.ts. JSON-ish content (stats,
+// highlights, faqs) is stored as stringified JSON (portable across Prisma
+// versions) and parsed in src/lib/catalog.ts.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  passwordHash String
+  name         String
+  phone        String?
+  role         String        @default("CLIENT") // CLIENT | ADMIN
+  createdAt    DateTime      @default(now())
+  applications Application[]
+}
+
+model Country {
+  id              String  @id @default(cuid())
+  slug            String  @unique
+  name            String
+  shortName       String
+  flag            String
+  region          String  @default("")
+  image           String?
+  tagline         String?
+  metaDescription String?
+  stats           String? // JSON: [{ label, value }]
+  highlights      String? // JSON: [{ icon, title, description }]
+  faqs            String? // JSON: [{ q, a }]
+  order           Int     @default(0)
+  visas           Visa[]
+}
+
+model Visa {
+  id             String        @id @default(cuid())
+  countryId      String
+  country        Country       @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  category       String // tourist | work | study | family
+  name           String
+  slug           String
+  icon           String        @default("Plane") // lucide icon name, see src/lib/icons.ts
+  description    String
+  processingTime String
+  fee            String
+  order          Int           @default(0)
+  requirements   Requirement[]
+  applications   Application[]
+  invites        Invite[]
+
+  @@unique([countryId, slug])
+}
+
+// A personalised, single-use onboarding link for one client and one visa.
+// Admin generates it, sends the URL over WhatsApp; redeeming it creates the
+// client's account + application and drops them on the upload checklist.
+// ponytail: no expiresAt — single use + delete covers revocation. Add one if
+// links start leaking or sitting unredeemed for weeks.
+model Invite {
+  id            String    @id @default(cuid())
+  token         String    @unique
+  visaId        String
+  visa          Visa      @relation(fields: [visaId], references: [id], onDelete: Cascade)
+  name          String // the link is personalised — admin names the client
+  email         String? // optional prefill
+  phone         String?
+  note          String? // carried into Application.note
+  createdAt     DateTime  @default(now())
+  usedAt        DateTime? // set on redemption; non-null means spent
+  applicationId String? // plain id, no relation — admin UI just links to it
+}
+
+model Requirement {
+  id          String     @id @default(cuid())
+  visaId      String
+  visa        Visa       @relation(fields: [visaId], references: [id], onDelete: Cascade)
+  label       String
+  description String?
+  required    Boolean    @default(true)
+  order       Int        @default(0)
+  documents   Document[]
+}
+
+model Application {
+  id        String     @id @default(cuid())
+  clientId  String
+  client    User       @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  visaId    String
+  visa      Visa       @relation(fields: [visaId], references: [id])
+  status    String     @default("DRAFT") // DRAFT | SUBMITTED | IN_REVIEW | MORE_INFO | APPROVED | REJECTED
+  note      String? // message from the client
+  adminNote String? // feedback / "more info needed" reason from admin
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  documents Document[]
+}
+
+model Document {
+  id            String       @id @default(cuid())
+  applicationId String
+  application   Application  @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  requirementId String?
+  requirement   Requirement? @relation(fields: [requirementId], references: [id])
+  originalName  String // shown to users
+  storedName    String // server-generated uuid+ext on disk (never the client name)
+  mimeType      String
+  size          Int
+  status        String       @default("PENDING") // PENDING | APPROVED | REJECTED
+  adminNote     String?
+  createdAt     DateTime     @default(now())
+}

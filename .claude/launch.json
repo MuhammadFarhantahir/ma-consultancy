@@ -2,10 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "ma-site",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", "out", "-l", "4173"],
-      "port": 4173
+      "name": "ma-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
     }
   ]
 }

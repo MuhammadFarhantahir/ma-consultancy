@@ -5,9 +5,9 @@ export const SITE = {
   /** Preview builds set NEXT_PUBLIC_SITE_URL; production falls back to the real domain. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://maconsultancy.uk",
   email: "alihaider@ukom.uk",
-  phoneDisplay: "+44 7766 411047",
-  phoneTel: "+447766411047",
-  whatsapp: "447766411047", // digits only, for wa.me links
+  phoneDisplay: "+44 7438 386331",
+  phoneTel: "+447438386331",
+  whatsapp: "447438386331", // digits only, for wa.me links
   address: "3rd Floor, Misaq-ul-Mall, Faisalabad, Pakistan",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Misaq+ul+Mall+Faisalabad",
