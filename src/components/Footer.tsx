@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Logo from "./Logo";
 import { NAV_LINKS, SITE, wa } from "@/lib/site";
-import { CATEGORIES, DESTINATIONS } from "@/lib/destinations";
+import type { NavCatalog } from "@/lib/catalog";
 
-export default function Footer() {
+export default function Footer({ catalog }: { catalog: NavCatalog }) {
   return (
     <footer className="mt-24 bg-navy-950 text-slate-300">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
@@ -25,7 +25,7 @@ export default function Footer() {
               Visa Categories
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {CATEGORIES.map((c) => (
+              {catalog.categories.map((c) => (
                 <li key={c.slug}>
                   <Link
                     href={`/visa-categories/${c.slug}/`}
@@ -45,6 +45,14 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/portal/"
+                  className="text-sm text-slate-400 transition-colors hover:text-white"
+                >
+                  Client Portal
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -54,7 +62,7 @@ export default function Footer() {
               Countries
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {DESTINATIONS.map((d) => (
+              {catalog.countries.slice(0, 12).map((d) => (
                 <li key={d.slug}>
                   <Link
                     href={`/destinations/${d.slug}/`}

@@ -620,6 +620,21 @@ export const DESTINATIONS: Destination[] = [
           "Clean police record",
         ],
       },
+      {
+        name: "EU Family Reunification",
+        icon: HeartPulse,
+        category: "family",
+        description:
+          "Join a spouse, parent or child legally resident in an EU/Schengen country. The exact route and paperwork depend on the member state, which we match to your case.",
+        processingTime: "1–4 months",
+        fee: "€60–€150 by country",
+        requirements: [
+          "Sponsor's residence permit in the EU country",
+          "Legalised marriage / birth certificates",
+          "Proof of sponsor's income & housing",
+          "Genuine relationship evidence",
+        ],
+      },
     ],
     faqs: [
       {
@@ -743,6 +758,21 @@ export const DESTINATIONS: Destination[] = [
           "Onward ticket or itinerary",
           "Ties to Pakistan evidence",
           "Sponsor form (if family funded)",
+        ],
+      },
+      {
+        name: "Partner / Family Visa",
+        icon: HeartPulse,
+        category: "family",
+        description:
+          "Join a partner who is a New Zealand citizen or resident, or accompany a work or student visa holder as a partner or dependent child.",
+        processingTime: "3–8 months",
+        fee: "From NZD 3,110",
+        requirements: [
+          "Partner is a NZ citizen, resident or visa holder",
+          "12-month living-together relationship evidence",
+          "Identity & character documents",
+          "Medical certificates",
         ],
       },
     ],

@@ -7,7 +7,13 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: IS_PREVIEW
       ? { userAgent: "*", disallow: "/" }
-      : { userAgent: "*", allow: "/" },
+      : {
+          userAgent: "*",
+          allow: "/",
+          // Private surfaces: staff panel, client portal and one-off
+          // onboarding links.
+          disallow: ["/admin/", "/portal/", "/start/"],
+        },
     sitemap: `${SITE.url}/sitemap.xml`,
   };
 }

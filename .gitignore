@@ -13,12 +13,15 @@
 # testing
 /coverage
 
-# next.js
-/.next/
+# next.js — distDir is PROD_DIST-configurable (next.config.ts), so match variants
+/.next*/
 /out/
 
 # production
 /build
+
+# app data — SQLite db + uploaded client documents
+/data/
 
 # misc
 .DS_Store

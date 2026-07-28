@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { Category } from "@/lib/destinations";
+import type { Category } from "@/lib/categories";
+import { getIcon } from "@/lib/icons";
 
 export default function ServiceCard({ category: c }: { category: Category }) {
+  const Icon = getIcon(c.icon);
   return (
     <Link
       href={`/visa-categories/${c.slug}/`}
@@ -13,7 +15,7 @@ export default function ServiceCard({ category: c }: { category: Category }) {
         aria-hidden
       />
       <span className="grid size-13 place-items-center rounded-2xl bg-gradient-to-br from-navy-900 to-navy-700 text-white shadow-[0_10px_24px_-10px_rgba(22,48,94,0.6)] transition-transform duration-300 group-hover:scale-105">
-        <c.icon className="size-6" strokeWidth={1.75} aria-hidden />
+        <Icon className="size-6" strokeWidth={1.75} aria-hidden />
       </span>
       <h3 className="mt-5 text-lg font-bold text-navy-900">{c.name}</h3>
       <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">

@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChevronDown, Menu, Sparkles, X } from "lucide-react";
+import { ChevronDown, Menu, Sparkles, UserRound, X } from "lucide-react";
 import Logo from "./Logo";
-import { CATEGORIES, DESTINATIONS } from "@/lib/destinations";
+import type { NavCatalog } from "@/lib/catalog";
 
 function NavLink({
   href,
@@ -67,7 +67,7 @@ function Dropdown({
         )}
       </button>
       <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-2 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-        <div className="w-60 rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
+        <div className="max-h-[70vh] w-60 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
           {items.map((it) => (
             <Link
               key={it.href}
@@ -88,7 +88,7 @@ function Dropdown({
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ catalog }: { catalog: NavCatalog }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -102,15 +102,18 @@ export default function Navbar() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const catItems = CATEGORIES.map((c) => ({
+  const catItems = catalog.categories.map((c) => ({
     href: `/visa-categories/${c.slug}/`,
     label: c.name,
   }));
-  const countryItems = DESTINATIONS.map((d) => ({
-    href: `/destinations/${d.slug}/`,
-    label: d.name,
-    lead: d.flag,
-  }));
+  const countryItems = [
+    ...catalog.countries.map((d) => ({
+      href: `/destinations/${d.slug}/`,
+      label: d.name,
+      lead: d.flag,
+    })),
+    { href: "/destinations/", label: `View all ${catalog.countries.length} →`, lead: "🌍" },
+  ];
 
   return (
     <header
@@ -148,6 +151,13 @@ export default function Navbar() {
           <NavLink href="/contact/" active={pathname?.startsWith("/contact")}>
             Contact Us
           </NavLink>
+          <Link
+            href="/portal/"
+            className="ml-2 inline-flex items-center gap-1.5 rounded-full border border-navy-900/25 bg-white px-4 py-2 text-sm font-semibold text-navy-900 transition-colors hover:bg-ivory"
+          >
+            <UserRound className="size-4" aria-hidden />
+            Client Portal
+          </Link>
         </div>
 
         {/* Mobile toggle */}
@@ -232,6 +242,14 @@ export default function Navbar() {
           >
             <Sparkles className="size-4" aria-hidden />
             Check Your Eligibility — Free
+          </Link>
+          <Link
+            href="/portal/"
+            onClick={() => setOpen(false)}
+            className="mt-3 flex items-center justify-center gap-2 rounded-full border border-navy-900/25 bg-white px-5 py-3.5 text-sm font-semibold text-navy-900 transition-colors hover:bg-ivory"
+          >
+            <UserRound className="size-4" aria-hidden />
+            Client Portal
           </Link>
         </div>
       )}
