@@ -1,12 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
-import {
-  changePasswordAction,
-  loginAction,
-  registerAction,
-} from "@/app/actions/auth";
+import { changePasswordAction, loginAction } from "@/app/actions/auth";
 import { redeemInviteAction } from "@/app/actions/invites";
 import type { FormState } from "@/lib/form";
 
@@ -66,7 +61,7 @@ function Submit({ pending, label }: { pending: boolean; label: string }) {
 
 const initial: FormState = {};
 
-export function LoginForm({ showRegister = true }: { showRegister?: boolean }) {
+export function LoginForm({ clientHint = true }: { clientHint?: boolean }) {
   const [state, action, pending] = useActionState(loginAction, initial);
   return (
     <form action={action} className="space-y-4">
@@ -80,53 +75,13 @@ export function LoginForm({ showRegister = true }: { showRegister?: boolean }) {
         autoComplete="current-password"
       />
       <Submit pending={pending} label="Sign in" />
-      {showRegister && (
+      {clientHint && (
+        // Accounts are provisioned by a consultant (onboarding link or admin) —
+        // there is no public self-registration.
         <p className="text-center text-sm text-slate-600">
-          New client?{" "}
-          <Link
-            href="/portal/register/"
-            className="font-semibold text-red-600 hover:text-red-700"
-          >
-            Create an account
-          </Link>
+          New here? Your consultant sends you a personal link to get started.
         </p>
       )}
-    </form>
-  );
-}
-
-export function RegisterForm() {
-  const [state, action, pending] = useActionState(registerAction, initial);
-  return (
-    <form action={action} className="space-y-4">
-      <ErrorBox error={state.error} />
-      <Field label="Full name" name="name" required autoComplete="name" />
-      <Field label="Email" name="email" type="email" required autoComplete="email" />
-      <Field label="Phone (optional)" name="phone" type="tel" autoComplete="tel" />
-      <Field
-        label="Password"
-        name="password"
-        type="password"
-        required
-        autoComplete="new-password"
-      />
-      <Field
-        label="Confirm password"
-        name="confirm"
-        type="password"
-        required
-        autoComplete="new-password"
-      />
-      <Submit pending={pending} label="Create account" />
-      <p className="text-center text-sm text-slate-600">
-        Already have an account?{" "}
-        <Link
-          href="/portal/login/"
-          className="font-semibold text-red-600 hover:text-red-700"
-        >
-          Sign in
-        </Link>
-      </p>
     </form>
   );
 }

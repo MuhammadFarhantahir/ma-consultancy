@@ -17,7 +17,7 @@ import { jwtVerify } from "jose";
 const COOKIE = "ma_session";
 
 // Login/registration live under these prefixes and must stay public.
-const PUBLIC = ["/admin/login", "/portal/login", "/portal/register"];
+const PUBLIC = ["/admin/login", "/portal/login"];
 
 function secret() {
   const s = process.env.AUTH_SECRET;

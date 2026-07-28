@@ -25,7 +25,7 @@ export default async function AdminLoginPage() {
           Staff sign-in for the MA Consultant management panel.
         </p>
         <div className="mt-6">
-          <LoginForm showRegister={false} />
+          <LoginForm clientHint={false} />
         </div>
       </div>
     </main>

@@ -1,12 +1,22 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { hashPassword, verifyPassword } from "@/lib/password";
 import { createSession, destroySession, getSession } from "@/lib/auth";
 import type { FormState } from "@/lib/form";
+import { loginBlockedMs, recordLoginFail, recordLoginOk } from "@/lib/rate-limit";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Behind nginx the real client IP is in x-forwarded-for (first hop) / x-real-ip.
+async function clientIp(): Promise<string> {
+  const h = await headers();
+  return (
+    h.get("x-forwarded-for")?.split(",")[0].trim() ||
+    h.get("x-real-ip") ||
+    "local"
+  );
+}
 
 export async function loginAction(
   _prev: FormState,
@@ -16,47 +26,29 @@ export async function loginAction(
   const password = String(formData.get("password") ?? "");
   if (!email || !password) return { error: "Email and password are required." };
 
+  // Throttle by IP+email so guessing one account's password is rate-limited
+  // without letting one attacker lock out every user from a shared IP.
+  const key = `${await clientIp()}:${email}`;
+  const blockedMs = loginBlockedMs(key);
+  if (blockedMs > 0) {
+    return {
+      error: `Too many attempts. Try again in ${Math.ceil(blockedMs / 60000)} minute(s).`,
+    };
+  }
+
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user || !(await verifyPassword(password, user.passwordHash))) {
+    recordLoginFail(key);
     return { error: "Invalid email or password." };
   }
+  recordLoginOk(key);
   await createSession(user);
   redirect(user.role === "ADMIN" ? "/admin/" : "/portal/");
 }
 
-export async function registerAction(
-  _prev: FormState,
-  formData: FormData,
-): Promise<FormState> {
-  const name = String(formData.get("name") ?? "").trim();
-  const email = String(formData.get("email") ?? "").toLowerCase().trim();
-  const phone = String(formData.get("phone") ?? "").trim();
-  const password = String(formData.get("password") ?? "");
-  const confirm = String(formData.get("confirm") ?? "");
-
-  if (!name) return { error: "Please enter your name." };
-  if (!EMAIL_RE.test(email)) return { error: "Please enter a valid email." };
-  if (password.length < 8)
-    return { error: "Password must be at least 8 characters." };
-  if (password !== confirm) return { error: "Passwords do not match." };
-
-  const existing = await prisma.user.findUnique({ where: { email } });
-  if (existing) {
-    return { error: "An account with this email already exists. Please sign in." };
-  }
-
-  const user = await prisma.user.create({
-    data: {
-      name,
-      email,
-      phone: phone || null,
-      role: "CLIENT",
-      passwordHash: await hashPassword(password),
-    },
-  });
-  await createSession(user);
-  redirect("/portal/");
-}
+// No public self-registration: client accounts are provisioned by a consultant
+// via an onboarding link (redeemInviteAction) or the admin "new client" flow
+// (createClientAction). Keeps the portal closed to strangers.
 
 export async function logoutAction() {
   await destroySession();
